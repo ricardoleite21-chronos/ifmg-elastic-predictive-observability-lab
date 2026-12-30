@@ -42,7 +42,7 @@ O objetivo é apoiar Engenharia de Dados e sustentação especializada na invest
 ## 2. Arquitetura
 
 ```mermaid
-flowchart TB
+"flowchart TB
   A[Gerador de telemetria sintética] --> B[Python / preparação / mineração]
   A --> C[Volume Unity Catalog]
   C --> D[Bronze: telemetria bruta]
@@ -57,7 +57,7 @@ flowchart TB
   H -->|replay local de alertas| K
   B --> K
   K --> H
-  K --> L[Runbooks N1/N2 e sustentação especializada]
+  K --> L[Runbooks N1/N2 e sustentação especializada]"
 ```
 
 Há duas rotas do mesmo snapshot sintético: Python/Elastic e Databricks/Delta. A transferência para o Databricks é explícita, via arquivos para Volume. O pipeline local não depende de credencial Databricks. A simulação de ITSM fornece os registros históricos que o Canvas consulta; as regras nativas podem ser instaladas separadamente, mas **não enviam chamados a terceiros**.
