@@ -41,8 +41,10 @@ def page(n,title,subtitle):
 def cards(p,specs):
     for i,(key,label,index,query,fmt,color) in enumerate(specs): metric(p,key,label,index,query,32+i*466,176,444,150,fmt,color)
 def panel_table_chart(p,table_details,chart_details):
+    """Render a table and chart side by side using their query specifications."""
     table(p,*table_details,32,348,908,648)
-    chart(p,*chart_details,962,348,926,648)
+    key,label,index,query,xd,yd,*options=chart_details
+    chart(p,key,label,index,query,962,348,926,648,xd,yd,*options)
 def compact_metric(p,key,label,body,x,y,w,h,fmt='0,0',color=INK):
     exp=sql(key,'funnel-visual',body)+' | getCell "v" | metric '+j(label)+' metricFont='+font(36,color,'center','bold')+' labelFont='+font(16,GRAY,'center')+' metricFormat='+j(fmt)+render()
     p['elements'].append(element(p['id']+key,exp,x,y,w,h))
