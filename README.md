@@ -8,7 +8,8 @@
 ![ML](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?logo=scikitlearn&logoColor=white)
 ![Dados](https://img.shields.io/badge/Dados-100%25%20sint%C3%A9ticos-008F83)
 ![IFMG](https://img.shields.io/badge/IFMG-40h-177245)
-![Testes locais](https://img.shields.io/badge/Testes%20locais-155%2F155%20aprovados-008F83)
+![Testes locais](https://img.shields.io/badge/Testes%20locais-169%2F169%20aprovados-008F83)
+![Cobertura local](https://img.shields.io/badge/Cobertura%20local-100%25-008F83)
 
 **Ricardo Oliveira Junqueira Leite** · Engenharia de Dados | DataOps | Observabilidade | Machine Learning
 
@@ -156,7 +157,7 @@ generated/            resumo versionado; resultados regenerados localmente
 
 ## 6. Status das validações
 
-**155/155 testes locais aprovados (100%)**, repetidos com sucesso após descompactar o ZIP em uma pasta limpa. A suíte inclui 86 consultas Canvas e 21 consultas de datasets Databricks executadas em SQLite, 48 testes funcionais/estruturais e reconciliação independente dos funis. Não é percentual de cobertura de código nem certificação de compatibilidade dos motores.
+**169/169 testes locais aprovados (100%) e 100% de cobertura de instruções Python (690/690 em `src/`)**, medidos em Linux/Python 3.12.16 em 30/12/2026. A suíte original de 155 testes (86 consultas Canvas, 21 consultas de datasets Databricks executadas em SQLite e 48 testes funcionais/estruturais) foi ampliada com [14 testes](tests/test_adapter_contracts.py) de contratos de adaptadores, fluxos de erro, idempotência, CLI e composição visual. O [GitHub Actions](https://github.com/ricardoleite21-chronos/ifmg-elastic-predictive-observability-lab/actions) exige 100% de cobertura de instruções, mas o resultado remoto está pendente. Os adaptadores HTTP são simulados nos testes; cobertura de código não certifica compatibilidade dos motores reais.
 
 Docker/Elastic/Kibana, execução Spark/Delta e importação/visualização efetiva dos dashboards não foram executados no ambiente de validação local, que não dispunha de Docker ou Spark. Consulte a lista de aceite no relatório. Nenhuma integração real ServiceNow foi realizada. Os resultados abaixo são de simulação, sem inferência de desempenho em produção.
 
