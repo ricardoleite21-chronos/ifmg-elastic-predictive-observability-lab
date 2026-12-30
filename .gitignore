@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+generated/*.joblib
+generated/manifest.json
+generated/*.jsonl
+.generated/
+.DS_Store
