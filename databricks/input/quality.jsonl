@@ -1,0 +1,7 @@
+{"check_name": "Linhas brutas", "count": 8653, "status": "INFO"}
+{"check_name": "Chave ausente (quarentena)", "count": 1, "status": "TRATADO"}
+{"check_name": "IDs duplicados (removidos)", "count": 12, "status": "TRATADO"}
+{"check_name": "Registros numéricos inválidos", "count": 10, "status": "TRATADO"}
+{"check_name": "Células nulas (imputação no treino)", "count": 30, "status": "MITIGADO"}
+{"check_name": "Execuções curadas", "count": 8640, "status": "INFO"}
+{"check_name": "IDs únicos", "count": 8640, "status": "APROVADO"}

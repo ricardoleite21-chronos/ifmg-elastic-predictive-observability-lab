@@ -1,0 +1,1853 @@
+{
+  "id": "workpad-15f0d70a-a492-5b94-b118-c697f2b6f6cb",
+  "name": "Confiabilidade e Inteligência Preditiva | IFMG",
+  "width": 1920,
+  "height": 1080,
+  "page": 0,
+  "pages": [
+    {
+      "id": "page-c69e1de1-c6b9-5e37-a18a-72a22291f8ab",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-578bdddf-da16-53ce-9f7e-2fde90038a5a",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"01  |  Confiabilidade executiva\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-cbbb7517-dc85-5a43-a2a9-cdcff24ad024",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Janela histórica fechada. Execuções observadas excluem cancelamentos, concorrência e ausência de terminal.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-d38cdba7-215b-5200-a302-6876bb8e1717",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 01\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-47cd226a-9690-5009-b38a-14ba0d10e5d6",
+          "position": {
+            "left": 32,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT COUNT(*) AS v FROM \\\"ifmg-reliability-runs\\\" WHERE final_status IN ('SUCCESS','FAILED')\" count=1000 | getCell \"v\" | metric \"Execuções observadas\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-d8a5d441-e80b-5e44-ab61-4f322fc9e0e7",
+          "position": {
+            "left": 498,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT AVG(success_flag) AS v FROM \\\"ifmg-reliability-runs\\\" WHERE final_status IN ('SUCCESS','FAILED')\" count=1000 | getCell \"v\" | metric \"Sucesso técnico\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-5bd3f8d0-60ba-5911-8c3b-9965c9557106",
+          "position": {
+            "left": 964,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT 1-AVG(sla_miss) AS v FROM \\\"ifmg-reliability-runs\\\" WHERE final_status IN ('SUCCESS','FAILED')\" count=1000 | getCell \"v\" | metric \"SLA das execuções\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#2477B3\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-9d6731b5-a69e-5227-a793-2e1f23a6edfa",
+          "position": {
+            "left": 1430,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(missing_flag) AS v FROM \\\"ifmg-reliability-runs\\\"\" count=1000 | getCell \"v\" | metric \"Sem terminal\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-9f2e1d13-cdb9-5b00-a79f-e9ae13be3606",
+          "position": {
+            "left": 32,
+            "top": 348,
+            "width": 908,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Comparação das últimas duas semanas\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-c26fc606-225d-5f9d-a052-845f966b3978",
+          "position": {
+            "left": 32,
+            "top": 400,
+            "width": 908,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT period, SUM(runs) AS execucoes, SUM(successes) AS sucessos, SUM(final_failures) AS falhas, SUM(sla_misses) AS violacoes FROM \\\"ifmg-reliability-periods\\\" WHERE period IN ('Atual 7d','Anterior 7d') GROUP BY period ORDER BY period\" count=1000 | table paginate=true perPage=10 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-258ceca0-253f-50ef-8719-460cfd8e7b0e",
+          "position": {
+            "left": 962,
+            "top": 348,
+            "width": 926,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Evolução diária de sucesso técnico\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-5235f0b6-89d2-5357-b8fa-688a979143f6",
+          "position": {
+            "left": 962,
+            "top": 400,
+            "width": 926,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT \\\"date\\\" AS dia, success_rate*100 AS taxa FROM \\\"ifmg-reliability-daily\\\" ORDER BY dia\" count=1000 | pointseries x=\"dia\" y=\"max(taxa)\" | plot defaultStyle={seriesStyle bars=0 lines=2 points=0} legend=false font={font family=\"Inter, Arial, sans-serif\" size=14 color=\"#19334B\" align=\"left\" weight=\"normal\"} palette={palette \"#008F83\" \"#2477B3\" \"#D38C21\" \"#B24B4B\" \"#5AA441\" \"#735CB0\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "page-efeed10a-bf5d-5c26-9a1f-d17ddb5119e8",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-a5f5773b-ee1e-5683-983e-d976c6f4628d",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"02  |  Funil de entrega ponta a ponta\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e8acb6e8-078d-56fa-b68a-2862e57b79e2",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Coorte de cadeia/dia. Uma etapa somente conta se todos os predecessores passaram e a entrega foi validada.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-a9ef184f-025d-59e5-9139-fada45234518",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 02\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-25923d85-22d9-5caa-80e2-cda498573010",
+          "position": {
+            "left": 32,
+            "top": 164,
+            "width": 366,
+            "height": 48,
+            "angle": 0
+          },
+          "expression": "markdown \"ETAPA · COORTE\" font={font family=\"Inter, Arial, sans-serif\" size=20 color=\"#597087\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e2206d12-caf5-5b5c-aec5-7134750c285b",
+          "position": {
+            "left": 398,
+            "top": 164,
+            "width": 770,
+            "height": 48,
+            "angle": 0
+          },
+          "expression": "markdown \"FUNIL DE CONVERSÃO\" font={font family=\"Inter, Arial, sans-serif\" size=20 color=\"#597087\" align=\"center\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-ebb55cb2-8635-57d6-bb73-4c59b97f4694",
+          "position": {
+            "left": 1192,
+            "top": 164,
+            "width": 696,
+            "height": 48,
+            "angle": 0
+          },
+          "expression": "markdown \"VOLUME · CONVERSÃO · PERDA\" font={font family=\"Inter, Arial, sans-serif\" size=20 color=\"#597087\" align=\"center\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-49d156ed-f0fa-56dc-b7b0-98d90828922c",
+          "position": {
+            "left": 32,
+            "top": 228,
+            "width": 350,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "markdown \"01  Programadas\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-c9d63b49-f6c3-5c72-8e8a-b0f37601ae87",
+          "position": {
+            "left": 410,
+            "top": 222,
+            "width": 730,
+            "height": 118,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=1\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-31ce59ce-9c11-53d8-b4b5-0017aa262ac9",
+          "position": {
+            "left": 1180,
+            "top": 228,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=1\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-7732ef0b-2d85-5d5d-8a5f-15f65763cd45",
+          "position": {
+            "left": 1410,
+            "top": 228,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=1\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-74131d30-932d-5a41-bbc9-8e2af5ae2fdc",
+          "position": {
+            "left": 1640,
+            "top": 228,
+            "width": 248,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=1\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-9f0194c9-1e26-5d1b-9c88-04502d091cbd",
+          "position": {
+            "left": 32,
+            "top": 352,
+            "width": 350,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "markdown \"02  Bronze validada\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-264cf9c5-79fa-5564-870e-cd1a38f913ba",
+          "position": {
+            "left": 410,
+            "top": 346,
+            "width": 730,
+            "height": 118,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=2\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-1305fd7a-a2ff-560f-bd42-c2d57dee59a6",
+          "position": {
+            "left": 1180,
+            "top": 352,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=2\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-5e4815be-290f-54d1-a702-450c0e66bafb",
+          "position": {
+            "left": 1410,
+            "top": 352,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=2\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-394df8e4-6be0-5e34-ac2c-01748a3fbd1d",
+          "position": {
+            "left": 1640,
+            "top": 352,
+            "width": 248,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=2\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-71575186-3b80-5726-a345-72bcbdf04270",
+          "position": {
+            "left": 32,
+            "top": 476,
+            "width": 350,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "markdown \"03  Silver validada\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-de6dd5cd-1a93-591a-ba28-3fe2aa3b1192",
+          "position": {
+            "left": 410,
+            "top": 470,
+            "width": 730,
+            "height": 118,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=3\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-428e41b1-e59f-53fa-95f4-2dd47753cfad",
+          "position": {
+            "left": 1180,
+            "top": 476,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=3\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-f43ddac0-af2f-5c4c-b5cb-83d718b26578",
+          "position": {
+            "left": 1410,
+            "top": 476,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=3\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-544e4e91-29b1-5a8c-8e69-a522f8fe39b2",
+          "position": {
+            "left": 1640,
+            "top": 476,
+            "width": 248,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=3\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-2692f4a1-d817-50a1-9e5f-4f40ff5225c9",
+          "position": {
+            "left": 32,
+            "top": 600,
+            "width": 350,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "markdown \"04  Gold validada\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-a65925ad-286d-5b50-9f79-3a04cd114199",
+          "position": {
+            "left": 410,
+            "top": 594,
+            "width": 730,
+            "height": 118,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=4\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-7aa5ff4c-9b9b-5ec6-aed8-ae039d0af6ec",
+          "position": {
+            "left": 1180,
+            "top": 600,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=4\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-05304b59-2f19-5a99-8c02-ba89d05a52e1",
+          "position": {
+            "left": 1410,
+            "top": 600,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=4\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-62db065a-a0db-5991-9aef-c4731a438a87",
+          "position": {
+            "left": 1640,
+            "top": 600,
+            "width": 248,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=4\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-74992c59-c714-5e03-979e-afa8d1249b6c",
+          "position": {
+            "left": 32,
+            "top": 724,
+            "width": 350,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "markdown \"05  Dashboard disponível\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-0f345e19-4f76-508e-88ad-248d81bfe65b",
+          "position": {
+            "left": 410,
+            "top": 718,
+            "width": 730,
+            "height": 118,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=5\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-abccf46b-fc60-5fc9-8b54-dc3d11ff95f9",
+          "position": {
+            "left": 1180,
+            "top": 724,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=5\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-c419ab5a-8549-5615-8f2b-122ec2e128f5",
+          "position": {
+            "left": 1410,
+            "top": 724,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=5\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-0e90cd71-96b0-5103-b301-a95dbe42970e",
+          "position": {
+            "left": 1640,
+            "top": 724,
+            "width": 248,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=5\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-0f88cca1-53e6-5f3e-b774-ac1cb63435db",
+          "position": {
+            "left": 32,
+            "top": 848,
+            "width": 350,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "markdown \"06  Dentro do SLA\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-2791dc92-59a9-574e-a07a-dc74c89ddfd0",
+          "position": {
+            "left": 410,
+            "top": 842,
+            "width": 730,
+            "height": 118,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=6\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-b49a6b13-30b7-58fc-a291-afd3bdffbdfc",
+          "position": {
+            "left": 1180,
+            "top": 848,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=6\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-44aeae4d-82ae-5ec8-9240-e3726e76f762",
+          "position": {
+            "left": 1410,
+            "top": 848,
+            "width": 218,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=6\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-175f4e4f-9156-58f3-960e-2614d0ca62ff",
+          "position": {
+            "left": 1640,
+            "top": 848,
+            "width": 248,
+            "height": 106,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='entrega' AND stage_order=6\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-99e8ce1a-383c-5900-bc24-297ec59962bf",
+          "position": {
+            "left": 32,
+            "top": 970,
+            "width": 1856,
+            "height": 35,
+            "angle": 0
+          },
+          "expression": "markdown \"A largura do topo de cada faixa representa a conversão acumulada da etapa. A base conecta à etapa seguinte.\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "page-d7ff8f86-633f-52e6-a5b1-ce4a08ebe2f9",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-80379ab7-6d08-5817-aba3-501dc10ab7c4",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"03  |  Inteligência preditiva\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-65092842-fdff-53f6-a77c-364ba3126cb4",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Pontuações pré-execução simuladas. Limiar escolhido na validação temporal; não representam probabilidades calibradas.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-9debaab0-4513-5e63-ab7a-e34b65dc0559",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 03\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-338bf7e6-eb1a-5de6-877e-7c195a489f60",
+          "position": {
+            "left": 32,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT COUNT(*) AS v FROM \\\"ifmg-reliability-forecast\\\"\" count=1000 | getCell \"v\" | metric \"Execuções previstas\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-19ac01da-9287-5960-af16-44ff2607377c",
+          "position": {
+            "left": 498,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT COUNT(*) AS v FROM \\\"ifmg-reliability-forecast\\\" WHERE risk_band <> 'Abaixo do limiar'\" count=1000 | getCell \"v\" | metric \"Acima de algum limiar\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#D38C21\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-c553a5a4-11fc-52ce-9ba6-9d8a59618206",
+          "position": {
+            "left": 964,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT COUNT(*) AS v FROM \\\"ifmg-reliability-forecast\\\" WHERE system='Gold' AND risk_band <> 'Abaixo do limiar'\" count=1000 | getCell \"v\" | metric \"Gold com risco\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-add55425-4e59-54e3-ae81-4ab7cb9a46af",
+          "position": {
+            "left": 1430,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT AVG(sla_miss_risk) AS v FROM \\\"ifmg-reliability-forecast\\\"\" count=1000 | getCell \"v\" | metric \"Risco médio de SLA\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#2477B3\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8b86d378-4f95-582e-a156-2231a1f59f49",
+          "position": {
+            "left": 32,
+            "top": 348,
+            "width": 1080,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Prioridades de revisão (não executar reparo)\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e090a703-c695-5c0f-b8e8-2e1154e9c1fa",
+          "position": {
+            "left": 32,
+            "top": 400,
+            "width": 1080,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT pipeline_id AS fluxo, system AS camada, risk_band AS risco, initial_fail_risk AS falha, sla_miss_risk AS sla FROM \\\"ifmg-reliability-forecast\\\" ORDER BY review_priority DESC LIMIT 20\" count=1000 | table paginate=true perPage=10 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-94f5c02e-a8e9-56d3-95d2-2e5c98559e20",
+          "position": {
+            "left": 1132,
+            "top": 348,
+            "width": 756,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Distribuição de riscos\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e875ede6-a837-54ec-8a3b-68db7dba1f5c",
+          "position": {
+            "left": 1132,
+            "top": 400,
+            "width": 756,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT risk_band AS faixa, COUNT(*) AS quantidade FROM \\\"ifmg-reliability-forecast\\\" GROUP BY risk_band ORDER BY quantidade DESC\" count=1000 | pointseries x=\"faixa\" y=\"max(quantidade)\" | plot defaultStyle={seriesStyle bars=0.65 lines=0 points=0} legend=false font={font family=\"Inter, Arial, sans-serif\" size=14 color=\"#19334B\" align=\"left\" weight=\"normal\"} palette={palette \"#008F83\" \"#2477B3\" \"#D38C21\" \"#B24B4B\" \"#5AA441\" \"#735CB0\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "page-315480ba-e778-5d0c-bf39-a3b50f9b081c",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-95c6d27c-2ba1-579f-8316-4190453f448a",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"04  |  Impacto Gold e dashboards\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-af1569eb-206e-5ded-92cf-d9ef7eaae80b",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Bloqueio inicial na cadeia de entrega; sucesso isolado a jusante não representa uma entrega concluída.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-45ef4638-6d7b-563e-9314-c205707a62a8",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 04\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8080972a-cfc6-5a50-8ff1-d029f457cc99",
+          "position": {
+            "left": 32,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(gold_valid) AS v FROM \\\"ifmg-reliability-chains\\\"\" count=1000 | getCell \"v\" | metric \"Cadeias com Gold validada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-39648337-490d-55b0-ba52-d513e68b60b4",
+          "position": {
+            "left": 498,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(dashboard_valid) AS v FROM \\\"ifmg-reliability-chains\\\"\" count=1000 | getCell \"v\" | metric \"Dashboard disponível\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#2477B3\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-dcc1d1b4-8873-5717-95eb-f8e505b41728",
+          "position": {
+            "left": 964,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT AVG(sla_valid) AS v FROM \\\"ifmg-reliability-chains\\\"\" count=1000 | getCell \"v\" | metric \"SLA ponta a ponta\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-ae0c40c1-5ebc-50c3-ada5-128685e2ea68",
+          "position": {
+            "left": 1430,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(downstream_independent_success) AS v FROM \\\"ifmg-reliability-chains\\\"\" count=1000 | getCell \"v\" | metric \"Sucesso isolado após bloqueio\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#D38C21\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e792d5bd-c57d-572a-93ef-1050bf7ba702",
+          "position": {
+            "left": 32,
+            "top": 348,
+            "width": 1000,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Confiabilidade por produto\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-66ff0880-1aa4-5c42-a80f-36a3026eac73",
+          "position": {
+            "left": 32,
+            "top": 400,
+            "width": 1000,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT domain AS produto, COUNT(*) AS cadeias, SUM(gold_valid) AS gold, SUM(dashboard_valid) AS dashboard, SUM(sla_valid) AS no_prazo FROM \\\"ifmg-reliability-chains\\\" GROUP BY domain ORDER BY no_prazo\" count=1000 | table paginate=true perPage=10 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-391c8a31-f350-5970-a43a-3390ebe8352e",
+          "position": {
+            "left": 1052,
+            "top": 348,
+            "width": 836,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Primeira etapa bloqueadora\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-7c19fffd-b2f8-5f9d-935a-923dec7681d2",
+          "position": {
+            "left": 1052,
+            "top": 400,
+            "width": 836,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT first_blocker AS camada, COUNT(*) AS quantidade FROM \\\"ifmg-reliability-chains\\\" WHERE first_blocker <> 'Nenhuma' GROUP BY first_blocker ORDER BY quantidade DESC\" count=1000 | pointseries x=\"camada\" y=\"max(quantidade)\" | plot defaultStyle={seriesStyle bars=0.65 lines=0 points=0} legend=false font={font family=\"Inter, Arial, sans-serif\" size=14 color=\"#19334B\" align=\"left\" weight=\"normal\"} palette={palette \"#008F83\" \"#2477B3\" \"#D38C21\" \"#B24B4B\" \"#5AA441\" \"#735CB0\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "page-fb4294d1-d530-5307-b26d-0a0f96f7c36c",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-7189c1ad-169c-5cdb-9093-7c902b1d143b",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"05  |  Incidentes e investigação\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-c69f49d9-e4a8-5a0d-af71-69fcd8ea266c",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Famílias de erro simuladas são hipóteses/evidências de laboratório, não RCA inferida nem recomendação de retry cego.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-b4e5e4d3-30a1-5aea-8d78-0b0b313f4b25",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 05\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-c4ad9909-38d8-5254-8f37-79b281c977d5",
+          "position": {
+            "left": 32,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(initial_fail) AS v FROM \\\"ifmg-reliability-runs\\\"\" count=1000 | getCell \"v\" | metric \"Falhas iniciais\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e23003cc-2476-5fc5-bd8f-b914d95d3348",
+          "position": {
+            "left": 498,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(failure_flag) AS v FROM \\\"ifmg-reliability-runs\\\"\" count=1000 | getCell \"v\" | metric \"Falhas finais\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-24bb026a-bb54-5ff2-9d87-0475ef626fbf",
+          "position": {
+            "left": 964,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(retry_attempted) AS v FROM \\\"ifmg-reliability-runs\\\"\" count=1000 | getCell \"v\" | metric \"Reprocessamentos tentados\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#D38C21\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-fe5a39db-ebba-58d4-89d5-96c29f5b567c",
+          "position": {
+            "left": 1430,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(retry_recovered) AS v FROM \\\"ifmg-reliability-runs\\\"\" count=1000 | getCell \"v\" | metric \"Recuperações por retry\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-9a81ec1c-3430-5d50-9887-32abaa4238ed",
+          "position": {
+            "left": 32,
+            "top": 348,
+            "width": 1156,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Últimas falhas iniciais (evidência)\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-93bf6024-8d71-58dd-b3e5-823e7cfe8842",
+          "position": {
+            "left": 32,
+            "top": 400,
+            "width": 1156,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT \\\"date\\\" AS dia, pipeline_id AS fluxo, system AS camada, error_family AS familia, final_status AS estado, repair_candidate AS candidato FROM \\\"ifmg-reliability-incidents\\\" ORDER BY \\\"date\\\" DESC LIMIT 30\" count=1000 | table paginate=true perPage=10 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8dc29720-61ab-5fdf-adae-75e675a25638",
+          "position": {
+            "left": 1208,
+            "top": 348,
+            "width": 680,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Recorrência por família\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-0a8b5dc7-a8de-5b19-939c-9f85f237c6ee",
+          "position": {
+            "left": 1208,
+            "top": 400,
+            "width": 680,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT error_family AS familia, COUNT(*) AS quantidade FROM \\\"ifmg-reliability-incidents\\\" GROUP BY error_family ORDER BY quantidade DESC\" count=1000 | pointseries x=\"familia\" y=\"max(quantidade)\" | plot defaultStyle={seriesStyle bars=0.65 lines=0 points=0} legend=false font={font family=\"Inter, Arial, sans-serif\" size=14 color=\"#19334B\" align=\"left\" weight=\"normal\"} palette={palette \"#008F83\" \"#2477B3\" \"#D38C21\" \"#B24B4B\" \"#5AA441\" \"#735CB0\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "page-ea47c4a5-b202-566b-b857-92b46211dbd1",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-aa1fe16e-cc3c-583c-b1f3-c87614e47fd3",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"06  |  Perfis e comportamentos\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-848baa2b-e4fd-5f83-9ca7-8effce432657",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Agrupamento exploratório de pipelines históricos. PCA para visualização; DBSCAN identifica ruído, não prova incidente.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-3c112ff0-d7b9-558c-b1e1-3064ea804d6f",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 06\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-4eaf9ae2-29cc-5005-82a5-4d86c30041e9",
+          "position": {
+            "left": 32,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT COUNT(*) AS v FROM \\\"ifmg-reliability-profiles\\\"\" count=1000 | getCell \"v\" | metric \"Pipelines analisados\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8f199205-9e4c-5108-a9c4-441012561b78",
+          "position": {
+            "left": 498,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT clusters AS v FROM \\\"ifmg-reliability-cluster-metrics\\\" WHERE algorithm='K-Means'\" count=1000 | getCell \"v\" | metric \"Grupos K-Means\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#2477B3\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-1ab4f2ae-2a3c-535b-8c27-fae009bb6086",
+          "position": {
+            "left": 964,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT noise AS v FROM \\\"ifmg-reliability-cluster-metrics\\\" WHERE algorithm='DBSCAN'\" count=1000 | getCell \"v\" | metric \"Pipelines classificados como ruído\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#D38C21\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-67aeea96-3dfc-5dcc-a510-8f1b3325d000",
+          "position": {
+            "left": 1430,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT pca_variance AS v FROM \\\"ifmg-reliability-cluster-metrics\\\" WHERE algorithm='K-Means'\" count=1000 | getCell \"v\" | metric \"Variância explicada PCA\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8d5a1954-02ec-5309-9ce6-376073c78e04",
+          "position": {
+            "left": 32,
+            "top": 348,
+            "width": 780,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Avaliação dos agrupamentos\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-51e5b05c-007d-584c-9fad-9901af5ec891",
+          "position": {
+            "left": 32,
+            "top": 400,
+            "width": 780,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT algorithm AS algoritmo, clusters AS grupos, noise AS ruido, silhouette AS silhueta FROM \\\"ifmg-reliability-cluster-metrics\\\" ORDER BY algoritmo\" count=1000 | table paginate=true perPage=10 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8d9c4664-8bcd-5f9c-8141-25abb685ff0a",
+          "position": {
+            "left": 832,
+            "top": 348,
+            "width": 1056,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"PCA: dois componentes por grupo\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-d0569d90-0d17-5820-87a9-e4bd8f3e8845",
+          "position": {
+            "left": 832,
+            "top": 400,
+            "width": 1056,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT pipeline_id, pc1, pc2, kmeans_cluster AS grupo FROM \\\"ifmg-reliability-profiles\\\"\" count=1000 | pointseries x=\"pc1\" y=\"pc2\" color=\"grupo\" | plot defaultStyle={seriesStyle bars=0 lines=0 points=4} legend=\"ne\" font={font family=\"Inter, Arial, sans-serif\" size=14 color=\"#19334B\" align=\"left\" weight=\"normal\"} palette={palette \"#008F83\" \"#2477B3\" \"#D38C21\" \"#B24B4B\" \"#5AA441\" \"#735CB0\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "page-842c0cfe-b81d-500e-99bd-d3e372a79448",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-990a8ce8-95bf-5c13-8741-3bb4ff7fda8b",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"07  |  Validação dos modelos\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-fa271755-d6d6-54c5-ae13-ccb6ab8e6acf",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Treino, validação e teste em períodos distintos. F1 no conjunto de validação seleciona modelo e limiar; métricas abaixo são do teste.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-51fc03c9-2130-5d03-bf0a-bf25a46b1202",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 07\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-6a0b5c6b-f7c2-5abb-929d-c8ad02471e45",
+          "position": {
+            "left": 32,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT f1 AS v FROM \\\"ifmg-reliability-metrics\\\" WHERE target='initial_fail' AND selected=1\" count=1000 | getCell \"v\" | metric \"F1 falha (modelo escolhido)\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-c7453a0e-4aa2-5444-bd08-39309d6f3845",
+          "position": {
+            "left": 498,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT recall AS v FROM \\\"ifmg-reliability-metrics\\\" WHERE target='initial_fail' AND selected=1\" count=1000 | getCell \"v\" | metric \"Recall falha\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#2477B3\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-ef7e0c77-ca98-5c99-9f47-591ac0f00b09",
+          "position": {
+            "left": 964,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT f1 AS v FROM \\\"ifmg-reliability-metrics\\\" WHERE target='sla_miss' AND selected=1\" count=1000 | getCell \"v\" | metric \"F1 SLA (modelo escolhido)\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-192bf7aa-f045-5b96-a921-48876fa800d2",
+          "position": {
+            "left": 1430,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT roc_auc AS v FROM \\\"ifmg-reliability-metrics\\\" WHERE target='sla_miss' AND selected=1\" count=1000 | getCell \"v\" | metric \"ROC-AUC SLA\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#2477B3\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-a574640f-48d6-5f7b-a40b-2fb47471bb8c",
+          "position": {
+            "left": 32,
+            "top": 348,
+            "width": 1100,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Comparação no teste reservado\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-4a14671c-8c2f-52ee-a038-3f05ce1e052f",
+          "position": {
+            "left": 32,
+            "top": 400,
+            "width": 1100,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT target_label AS alvo, model AS modelo, precision AS precisao, recall, f1, roc_auc, brier, selected AS escolhido FROM \\\"ifmg-reliability-metrics\\\" ORDER BY alvo, modelo\" count=1000 | table paginate=true perPage=10 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-65aca6f0-f854-5da1-a068-108a3418a280",
+          "position": {
+            "left": 1152,
+            "top": 348,
+            "width": 736,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Matriz de confusão (TN, FP, FN, TP)\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-ff9e04c7-13cb-5bb0-b75b-279f822a4ec0",
+          "position": {
+            "left": 1152,
+            "top": 400,
+            "width": 736,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT target_label AS alvo, cell AS celula, \\\"count\\\" AS quantidade FROM \\\"ifmg-reliability-confusion\\\" WHERE selected=1 ORDER BY alvo, celula\" count=1000 | table paginate=true perPage=8 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "page-428d46d8-ef99-52aa-8621-4c20ea97a2e7",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-51de7c4d-3e1b-5a22-a740-b4b5b0980d49",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"08  |  Qualidade e governança\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8da2c863-4a14-5e71-a521-7532fe8ca1bc",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Quarentena, deduplicação e imputação mediana ajustada unicamente no treino. Nenhuma credencial corporativa.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-b83fe20f-6308-5bd8-a984-62ff046fd5b2",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 08\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-ffe45ce8-4bcf-5509-967f-3ecb11b7c93c",
+          "position": {
+            "left": 32,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT COUNT(*) AS v FROM \\\"ifmg-reliability-raw\\\"\" count=1000 | getCell \"v\" | metric \"Linhas brutas\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#2477B3\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-fa92df85-882d-5f83-8a27-ac8900dedf1a",
+          "position": {
+            "left": 498,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT COUNT(*) AS v FROM \\\"ifmg-reliability-runs\\\"\" count=1000 | getCell \"v\" | metric \"Registros curados\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-03cd05c4-625d-5eb8-b4da-550aa409268d",
+          "position": {
+            "left": 964,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT \\\"count\\\" AS v FROM \\\"ifmg-reliability-quality\\\" WHERE check_name='Células nulas (imputação no treino)'\" count=1000 | getCell \"v\" | metric \"Células nulas para imputação\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#D38C21\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e256b1d8-6cd5-59b1-942e-f668cf23dd57",
+          "position": {
+            "left": 1430,
+            "top": 176,
+            "width": 444,
+            "height": 150,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT SUM(validation_pass) AS v FROM \\\"ifmg-reliability-runs\\\"\" count=1000 | getCell \"v\" | metric \"Entregas aprovadas\" metricFont={font family=\"Inter, Arial, sans-serif\" size=49 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-a1871961-9f59-5be2-bb6f-2ae52a64c0cd",
+          "position": {
+            "left": 32,
+            "top": 348,
+            "width": 1020,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Resultados das regras de qualidade\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-fed47bd4-4377-5f9e-9720-593961e41b58",
+          "position": {
+            "left": 32,
+            "top": 400,
+            "width": 1020,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT check_name AS regra, \\\"count\\\" AS quantidade, status AS estado FROM \\\"ifmg-reliability-quality\\\"\" count=1000 | table paginate=true perPage=10 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-fb7dfade-f707-5d7b-9edd-1b9abae7cb57",
+          "position": {
+            "left": 1072,
+            "top": 348,
+            "width": 816,
+            "height": 51,
+            "angle": 0
+          },
+          "expression": "markdown \"Rastreabilidade dos períodos e escolha de limiar\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-5c403e83-7c5d-59e5-a0d2-f6599f033399",
+          "position": {
+            "left": 1072,
+            "top": 400,
+            "width": 816,
+            "height": 596,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT target AS alvo, model AS modelo, train_end AS fim_treino, validation_end AS fim_validacao, test_start AS inicio_teste, test_end AS fim_teste FROM \\\"ifmg-reliability-thresholds\\\"\" count=1000 | table paginate=true perPage=10 font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#19334B\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "page-5161694f-cb58-58b6-ba72-9411d073cda4",
+      "style": {
+        "background": "#EDF3F7"
+      },
+      "elements": [
+        {
+          "id": "element-506bf05b-3487-5314-8213-f9c06d97995a",
+          "position": {
+            "left": 32,
+            "top": 25,
+            "width": 1856,
+            "height": 62,
+            "angle": 0
+          },
+          "expression": "markdown \"09  |  Alarmística e ITSM\" font={font family=\"Inter, Arial, sans-serif\" size=31 color=\"#FFFFFF\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#11243A\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-87b60dcf-0209-5dbf-93bd-40d83bc0df56",
+          "position": {
+            "left": 32,
+            "top": 96,
+            "width": 1856,
+            "height": 70,
+            "angle": 0
+          },
+          "expression": "markdown \"Funil de eventos avaliados, alertas válidos, correlação de incidentes, diagnóstico simulado e recuperação validada.\" font={font family=\"Inter, Arial, sans-serif\" size=21 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-bbc902da-94e2-5a68-848c-6fdf3ede4f8d",
+          "position": {
+            "left": 32,
+            "top": 1020,
+            "width": 1856,
+            "height": 40,
+            "angle": 0
+          },
+          "expression": "markdown \"IFMG · Laboratório independente · Dados 100% sintéticos · 09\" font={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-297f7e53-77bf-5c98-a408-47ddc6b619f6",
+          "position": {
+            "left": 32,
+            "top": 164,
+            "width": 366,
+            "height": 48,
+            "angle": 0
+          },
+          "expression": "markdown \"ETAPA · COORTE\" font={font family=\"Inter, Arial, sans-serif\" size=20 color=\"#597087\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-2d43eec7-2754-58d1-bde4-384eb0abd164",
+          "position": {
+            "left": 398,
+            "top": 164,
+            "width": 770,
+            "height": 48,
+            "angle": 0
+          },
+          "expression": "markdown \"FUNIL DE CONVERSÃO\" font={font family=\"Inter, Arial, sans-serif\" size=20 color=\"#597087\" align=\"center\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-5194dfcd-b24c-53d7-82b4-87ff1a0724ec",
+          "position": {
+            "left": 1192,
+            "top": 164,
+            "width": 696,
+            "height": 48,
+            "angle": 0
+          },
+          "expression": "markdown \"VOLUME · CONVERSÃO · PERDA\" font={font family=\"Inter, Arial, sans-serif\" size=20 color=\"#597087\" align=\"center\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-3d20b62b-191e-52d1-b7ab-3cd0ec0052de",
+          "position": {
+            "left": 32,
+            "top": 228,
+            "width": 350,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "markdown \"01  Eventos avaliados\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-918da6c8-cc05-50b1-8b53-af90ea1a2098",
+          "position": {
+            "left": 410,
+            "top": 222,
+            "width": 730,
+            "height": 136,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=1\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-00380d74-216d-580d-ab77-e43f4c664ff1",
+          "position": {
+            "left": 1180,
+            "top": 228,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=1\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-64e4f13b-e618-5f7b-9926-8e6d7bd054cc",
+          "position": {
+            "left": 1410,
+            "top": 228,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=1\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-f4da35c2-12ff-51b5-afef-ae74eb43f5fd",
+          "position": {
+            "left": 1640,
+            "top": 228,
+            "width": 248,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=1\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-2097898a-a114-5e2d-a457-cf2c40e5cd6b",
+          "position": {
+            "left": 32,
+            "top": 370,
+            "width": 350,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "markdown \"02  Alertas válidos\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-46cde873-8373-54d5-ae65-714011d9999c",
+          "position": {
+            "left": 410,
+            "top": 364,
+            "width": 730,
+            "height": 136,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=2\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-35218d71-28f3-5ee7-a53d-6253af069ff7",
+          "position": {
+            "left": 1180,
+            "top": 370,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=2\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8a1c7a4f-cd6e-5692-a0ff-c9d0270439ab",
+          "position": {
+            "left": 1410,
+            "top": 370,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=2\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-5dca261a-2c23-5639-a031-31ba41584d32",
+          "position": {
+            "left": 1640,
+            "top": 370,
+            "width": 248,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=2\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-2e6cc0e5-55e1-55a2-8881-770dcb6abf51",
+          "position": {
+            "left": 32,
+            "top": 512,
+            "width": 350,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "markdown \"03  Incidentes correlacionados\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-35237817-9d99-50f3-9091-c5191bd92c48",
+          "position": {
+            "left": 410,
+            "top": 506,
+            "width": 730,
+            "height": 136,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=3\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-f62d045b-ebc4-5241-b0c9-3478d0d26114",
+          "position": {
+            "left": 1180,
+            "top": 512,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=3\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e2d2691f-a2b4-570a-a04a-eb2388ce11d8",
+          "position": {
+            "left": 1410,
+            "top": 512,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=3\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-bebccc3f-904f-56a8-9a95-d1314e0aaf9e",
+          "position": {
+            "left": 1640,
+            "top": 512,
+            "width": 248,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=3\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-a8cd6c69-8389-57a6-913c-2ecf468b4d7b",
+          "position": {
+            "left": 32,
+            "top": 654,
+            "width": 350,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "markdown \"04  Diagnósticos com evidência\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-6915d457-f21a-5d87-9497-4ac70a633d31",
+          "position": {
+            "left": 410,
+            "top": 648,
+            "width": 730,
+            "height": 136,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=4\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-b61df0ed-1ad9-5659-abf7-153782db8c3a",
+          "position": {
+            "left": 1180,
+            "top": 654,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=4\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-dd88d2ba-80ac-5d7c-a2a7-70845453e4da",
+          "position": {
+            "left": 1410,
+            "top": 654,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=4\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-5e9c1dc4-9feb-5107-bc15-16cc761c97bf",
+          "position": {
+            "left": 1640,
+            "top": 654,
+            "width": 248,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=4\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-3d98e2e6-930c-54ff-9a19-445acf6962fb",
+          "position": {
+            "left": 32,
+            "top": 796,
+            "width": 350,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "markdown \"05  Recuperações validadas\" font={font family=\"Inter, Arial, sans-serif\" size=24 color=\"#19334B\" align=\"left\" weight=\"bold\"} | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-e4b84bde-8cc0-5d0f-8a25-4d60464a53ae",
+          "position": {
+            "left": 410,
+            "top": 790,
+            "width": 730,
+            "height": 136,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT svg FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=5\" count=1000 | image dataurl={getCell \"svg\"} mode=\"stretch\" | render containerStyle={containerStyle backgroundColor=\"transparent\" padding=\"0px\"}",
+          "filter": null
+        },
+        {
+          "id": "element-8c63cbf6-2b9f-5cbe-910c-18794aa30617",
+          "position": {
+            "left": 1180,
+            "top": 796,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT chains AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=5\" count=1000 | getCell \"v\" | metric \"Quantidade\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#19334B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-85c41e69-2df3-5406-b49c-ecfaf45e5de2",
+          "position": {
+            "left": 1410,
+            "top": 796,
+            "width": 218,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT conversion_pct/100.0 AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=5\" count=1000 | getCell \"v\" | metric \"Acumulada\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#008F83\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0.0%\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-1fbd0623-9db9-5783-973e-4a92e0aec3de",
+          "position": {
+            "left": 1640,
+            "top": 796,
+            "width": 248,
+            "height": 124,
+            "angle": 0
+          },
+          "expression": "essql query=\"SELECT loss AS v FROM \\\"ifmg-reliability-funnel-visual\\\" WHERE scope='Todos os produtos' AND funnel_type='alarmistica' AND stage_order=5\" count=1000 | getCell \"v\" | metric \"Perda\" metricFont={font family=\"Inter, Arial, sans-serif\" size=36 color=\"#B24B4B\" align=\"center\" weight=\"bold\"} labelFont={font family=\"Inter, Arial, sans-serif\" size=16 color=\"#597087\" align=\"center\" weight=\"normal\"} metricFormat=\"0,0\" | render containerStyle={containerStyle backgroundColor=\"#FFFFFF\" borderRadius=\"12px\" padding=\"12px\" border=\"1px solid #CCD8E1\"}",
+          "filter": null
+        },
+        {
+          "id": "element-60a196fd-7d25-56bf-b390-5d9bd711d92c",
+          "position": {
+            "left": 32,
+            "top": 948,
+            "width": 1856,
+            "height": 55,
+            "angle": 0
+          },
+          "expression": "markdown \"Recuperação = execução com sucesso e entrega validada. A largura é proporcional à coorte inicial.\" font={font family=\"Inter, Arial, sans-serif\" size=19 color=\"#597087\" align=\"left\" weight=\"normal\"} | render containerStyle={containerStyle backgroundColor=\"#EDF3F7\" borderRadius=\"12px\" padding=\"12px\"}",
+          "filter": null
+        }
+      ],
+      "groups": []
+    }
+  ],
+  "colors": [
+    "#11243A",
+    "#008F83",
+    "#2477B3",
+    "#D38C21",
+    "#B24B4B"
+  ],
+  "assets": {},
+  "@created": "2026-12-30T00:00:00.000Z",
+  "@timestamp": "2026-12-30T00:00:00.000Z",
+  "isWriteable": true
+}

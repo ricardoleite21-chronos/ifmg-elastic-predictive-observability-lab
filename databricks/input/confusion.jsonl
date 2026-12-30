@@ -1,0 +1,16 @@
+{"target": "initial_fail", "target_label": "Falha inicial", "model": "Decision Tree", "cell": "TN", "count": 912, "selected": 1}
+{"target": "initial_fail", "target_label": "Falha inicial", "model": "Decision Tree", "cell": "FP", "count": 272, "selected": 1}
+{"target": "initial_fail", "target_label": "Falha inicial", "model": "Decision Tree", "cell": "FN", "count": 161, "selected": 1}
+{"target": "initial_fail", "target_label": "Falha inicial", "model": "Decision Tree", "cell": "TP", "count": 236, "selected": 1}
+{"target": "initial_fail", "target_label": "Falha inicial", "model": "KNN", "cell": "TN", "count": 983, "selected": 0}
+{"target": "initial_fail", "target_label": "Falha inicial", "model": "KNN", "cell": "FP", "count": 201, "selected": 0}
+{"target": "initial_fail", "target_label": "Falha inicial", "model": "KNN", "cell": "FN", "count": 183, "selected": 0}
+{"target": "initial_fail", "target_label": "Falha inicial", "model": "KNN", "cell": "TP", "count": 214, "selected": 0}
+{"target": "sla_miss", "target_label": "Violação de SLA", "model": "Decision Tree", "cell": "TN", "count": 1007, "selected": 0}
+{"target": "sla_miss", "target_label": "Violação de SLA", "model": "Decision Tree", "cell": "FP", "count": 181, "selected": 0}
+{"target": "sla_miss", "target_label": "Violação de SLA", "model": "Decision Tree", "cell": "FN", "count": 161, "selected": 0}
+{"target": "sla_miss", "target_label": "Violação de SLA", "model": "Decision Tree", "cell": "TP", "count": 232, "selected": 0}
+{"target": "sla_miss", "target_label": "Violação de SLA", "model": "KNN", "cell": "TN", "count": 1020, "selected": 1}
+{"target": "sla_miss", "target_label": "Violação de SLA", "model": "KNN", "cell": "FP", "count": 168, "selected": 1}
+{"target": "sla_miss", "target_label": "Violação de SLA", "model": "KNN", "cell": "FN", "count": 164, "selected": 1}
+{"target": "sla_miss", "target_label": "Violação de SLA", "model": "KNN", "cell": "TP", "count": 229, "selected": 1}

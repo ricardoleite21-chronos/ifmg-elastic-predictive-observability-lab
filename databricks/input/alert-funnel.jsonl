@@ -1,0 +1,5 @@
+{"stage_order": 1, "stage_label": "01 Eventos avaliados", "chains": 3304, "loss": 0, "conversion_pct": 100.0, "step_pct": 100.0}
+{"stage_order": 2, "stage_label": "02 Alertas válidos", "chains": 3141, "loss": 163, "conversion_pct": 95.07, "step_pct": 95.07}
+{"stage_order": 3, "stage_label": "03 Incidentes correlacionados", "chains": 3114, "loss": 27, "conversion_pct": 94.25, "step_pct": 99.14}
+{"stage_order": 4, "stage_label": "04 Diagnósticos com evidência", "chains": 3087, "loss": 27, "conversion_pct": 93.43, "step_pct": 99.13}
+{"stage_order": 5, "stage_label": "05 Recuperações validadas", "chains": 674, "loss": 2413, "conversion_pct": 20.4, "step_pct": 21.83}

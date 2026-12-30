@@ -1,0 +1,256 @@
+{
+  "scenario_as_of": "2026-12-30",
+  "seed": 42,
+  "days": 90,
+  "raw_rows": 8653,
+  "curated_rows": 8640,
+  "eligible_runs": 8401,
+  "cancelled": 119,
+  "skipped": 44,
+  "missing_terminal": 76,
+  "validated_deliveries": 6446,
+  "initial_failures": 2262,
+  "final_failures": 1850,
+  "success_rate": 0.7797881204618498,
+  "sla_attainment": 0.7356267111058208,
+  "retries": 551,
+  "recovered": 412,
+  "forecast_count": 96,
+  "flagged_forecast": 21,
+  "pipeline_count": 96,
+  "selected_models": [
+    {
+      "target": "initial_fail",
+      "target_label": "Falha inicial",
+      "model": "Decision Tree",
+      "threshold": 0.25000000000000006,
+      "selected": 1,
+      "validation_f1": 0.5387283236994219,
+      "accuracy": 0.726122707147375,
+      "precision": 0.4645669291338583,
+      "recall": 0.5944584382871536,
+      "f1": 0.5215469613259669,
+      "roc_auc": 0.7246717356525291,
+      "average_precision": 0.5237261924009289,
+      "brier": 0.15462059709225645,
+      "tn": 912,
+      "fp": 272,
+      "fn": 161,
+      "tp": 236,
+      "support": 1581
+    },
+    {
+      "target": "sla_miss",
+      "target_label": "Viola\u00e7\u00e3o de SLA",
+      "model": "KNN",
+      "threshold": 0.30000000000000004,
+      "selected": 1,
+      "validation_f1": 0.6,
+      "accuracy": 0.7900063251106895,
+      "precision": 0.5768261964735516,
+      "recall": 0.5826972010178118,
+      "f1": 0.579746835443038,
+      "roc_auc": 0.7643290410465983,
+      "average_precision": 0.6484461347243262,
+      "brier": 0.1353528186358993,
+      "tn": 1020,
+      "fp": 168,
+      "fn": 164,
+      "tp": 229,
+      "support": 1581
+    }
+  ],
+  "split": [
+    {
+      "target": "initial_fail",
+      "model": "Decision Tree",
+      "threshold": 0.25000000000000006,
+      "train_rows": 5417,
+      "validation_rows": 1403,
+      "test_rows": 1581,
+      "train_end": "2026-11-27",
+      "validation_start": "2026-11-28",
+      "validation_end": "2026-12-12",
+      "test_start": "2026-12-13",
+      "test_end": "2026-12-29"
+    },
+    {
+      "target": "sla_miss",
+      "model": "KNN",
+      "threshold": 0.30000000000000004,
+      "train_rows": 5417,
+      "validation_rows": 1403,
+      "test_rows": 1581,
+      "train_end": "2026-11-27",
+      "validation_start": "2026-11-28",
+      "validation_end": "2026-12-12",
+      "test_start": "2026-12-13",
+      "test_end": "2026-12-29"
+    }
+  ],
+  "clustering": [
+    {
+      "algorithm": "K-Means",
+      "clusters": 4,
+      "noise": 0,
+      "silhouette": 0.21531533541169823,
+      "samples": 96,
+      "pca_variance": 0.7535965278699606
+    },
+    {
+      "algorithm": "DBSCAN",
+      "clusters": 2,
+      "noise": 79,
+      "silhouette": 0.48038579468535436,
+      "samples": 96,
+      "pca_variance": 0.7535965278699606
+    },
+    {
+      "algorithm": "Hierarchical",
+      "clusters": 4,
+      "noise": 0,
+      "silhouette": 0.20956897108983133,
+      "samples": 96,
+      "pca_variance": 0.7535965278699606
+    }
+  ],
+  "quality": [
+    {
+      "check_name": "Linhas brutas",
+      "count": 8653,
+      "status": "INFO"
+    },
+    {
+      "check_name": "Chave ausente (quarentena)",
+      "count": 1,
+      "status": "TRATADO"
+    },
+    {
+      "check_name": "IDs duplicados (removidos)",
+      "count": 12,
+      "status": "TRATADO"
+    },
+    {
+      "check_name": "Registros num\u00e9ricos inv\u00e1lidos",
+      "count": 10,
+      "status": "TRATADO"
+    },
+    {
+      "check_name": "C\u00e9lulas nulas (imputa\u00e7\u00e3o no treino)",
+      "count": 30,
+      "status": "MITIGADO"
+    },
+    {
+      "check_name": "Execu\u00e7\u00f5es curadas",
+      "count": 8640,
+      "status": "INFO"
+    },
+    {
+      "check_name": "IDs \u00fanicos",
+      "count": 8640,
+      "status": "APROVADO"
+    }
+  ],
+  "funnel": [
+    {
+      "scope": "Todos os produtos",
+      "stage_order": 1,
+      "stage_label": "01 Cadeias programadas",
+      "chains": 2160,
+      "loss": 0,
+      "conversion_pct": 100.0,
+      "step_pct": 100.0
+    },
+    {
+      "scope": "Todos os produtos",
+      "stage_order": 2,
+      "stage_label": "02 Bronze validada",
+      "chains": 1693,
+      "loss": 467,
+      "conversion_pct": 78.38,
+      "step_pct": 78.38
+    },
+    {
+      "scope": "Todos os produtos",
+      "stage_order": 3,
+      "stage_label": "03 Silver validada",
+      "chains": 1326,
+      "loss": 367,
+      "conversion_pct": 61.39,
+      "step_pct": 78.32
+    },
+    {
+      "scope": "Todos os produtos",
+      "stage_order": 4,
+      "stage_label": "04 Gold validada",
+      "chains": 999,
+      "loss": 327,
+      "conversion_pct": 46.25,
+      "step_pct": 75.34
+    },
+    {
+      "scope": "Todos os produtos",
+      "stage_order": 5,
+      "stage_label": "05 Dashboard dispon\u00edvel",
+      "chains": 785,
+      "loss": 214,
+      "conversion_pct": 36.34,
+      "step_pct": 78.58
+    },
+    {
+      "scope": "Todos os produtos",
+      "stage_order": 6,
+      "stage_label": "06 Dentro do SLA",
+      "chains": 658,
+      "loss": 127,
+      "conversion_pct": 30.46,
+      "step_pct": 83.82
+    }
+  ],
+  "alert_funnel": [
+    {
+      "stage_order": 1,
+      "stage_label": "01 Eventos avaliados",
+      "chains": 3304,
+      "loss": 0,
+      "conversion_pct": 100.0,
+      "step_pct": 100.0
+    },
+    {
+      "stage_order": 2,
+      "stage_label": "02 Alertas v\u00e1lidos",
+      "chains": 3141,
+      "loss": 163,
+      "conversion_pct": 95.07,
+      "step_pct": 95.07
+    },
+    {
+      "stage_order": 3,
+      "stage_label": "03 Incidentes correlacionados",
+      "chains": 3114,
+      "loss": 27,
+      "conversion_pct": 94.25,
+      "step_pct": 99.14
+    },
+    {
+      "stage_order": 4,
+      "stage_label": "04 Diagn\u00f3sticos com evid\u00eancia",
+      "chains": 3087,
+      "loss": 27,
+      "conversion_pct": 93.43,
+      "step_pct": 99.13
+    },
+    {
+      "stage_order": 5,
+      "stage_label": "05 Recupera\u00e7\u00f5es validadas",
+      "chains": 674,
+      "loss": 2413,
+      "conversion_pct": 20.4,
+      "step_pct": 21.83
+    }
+  ],
+  "alert_count": 3114,
+  "ticket_count": 3114,
+  "duplicates_suppressed": 27,
+  "resolved_simulated": 674
+}

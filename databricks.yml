@@ -1,0 +1,15 @@
+bundle:
+  name: ifmg-reliability-lab
+include:
+  - resources/*.yml
+variables:
+  catalogo:
+    description: Catálogo de sandbox já existente
+    default: workspace
+  confirmar_sandbox:
+    description: Defina SIM somente em ambiente de laboratório
+    default: NAO
+targets:
+  dev:
+    default: true
+    mode: development

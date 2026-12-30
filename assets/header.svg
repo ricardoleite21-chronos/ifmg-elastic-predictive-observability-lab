@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="360" viewBox="0 0 1440 360">
+<defs><linearGradient id="g"><stop stop-color="#102437"/><stop offset="1" stop-color="#14575c"/></linearGradient><pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H30V30" fill="none" stroke="#d0ebe7" stroke-opacity=".08"/></pattern></defs>
+<rect width="1440" height="360" rx="26" fill="url(#g)"/><rect width="1440" height="360" rx="26" fill="url(#p)"/>
+<rect x="52" y="58" width="8" height="244" rx="4" fill="#66e9cb"/>
+<text x="81" y="83" fill="#86f5d6" font-family="Arial,sans-serif" font-size="23" letter-spacing="2">IFMG · LABORATÓRIO AUTORAL · 40H</text>
+<text x="79" y="142" fill="#fff" font-family="Arial,sans-serif" font-size="44" font-weight="bold">Confiabilidade e Inteligência</text>
+<text x="79" y="195" fill="#fff" font-family="Arial,sans-serif" font-size="44" font-weight="bold">Preditiva de Dados</text>
+<text x="81" y="247" fill="#c8e4e8" font-family="Arial,sans-serif" font-size="23">Databricks · Elastic Canvas · Machine Learning · ITSM</text>
+<text x="81" y="281" fill="#c8e4e8" font-family="Arial,sans-serif" font-size="18">Big Data Avançado e Mineração de Dados · Ricardo Leite</text>
+<g transform="translate(1050,61)">
+<path d="M0 0H335L301 48H34Z" fill="#66e9cb"/><path d="M38 58H297L268 106H67Z" fill="#39c4bb"/><path d="M72 116H263L229 164H106Z" fill="#2696a7"/><path d="M111 174H224L194 222H141Z" fill="#2477B3"/><path d="M145 232H190L180 262H155Z" fill="#f3c26d"/>
+</g></svg>

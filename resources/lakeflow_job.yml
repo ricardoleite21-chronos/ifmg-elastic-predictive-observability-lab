@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    pipeline_ifmg:
+      name: IFMG LAB | Bronze Silver Gold
+      max_concurrent_runs: 1
+      tags:
+        origem: sintetico
+      parameters:
+        - name: catalogo
+          default: ${var.catalogo}
+        - name: schema
+          default: ifmg_reliability_lab
+        - name: confirmar_sandbox
+          default: ${var.confirmar_sandbox}
+      tasks:
+        - task_key: bronze
+          notebook_task:
+            notebook_path: ../databricks/notebooks/01_bronze.py
+        - task_key: silver
+          depends_on: [{task_key: bronze}]
+          notebook_task:
+            notebook_path: ../databricks/notebooks/02_silver.py
+        - task_key: gold
+          depends_on: [{task_key: silver}]
+          notebook_task:
+            notebook_path: ../databricks/notebooks/03_gold.py
+        - task_key: validar
+          depends_on: [{task_key: gold}]
+          notebook_task:
+            notebook_path: ../databricks/notebooks/04_validar.py

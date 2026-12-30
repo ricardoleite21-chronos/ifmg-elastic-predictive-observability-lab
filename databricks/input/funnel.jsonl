@@ -1,0 +1,42 @@
+{"scope": "Todos os produtos", "stage_order": 1, "stage_label": "01 Cadeias programadas", "chains": 2160, "loss": 0, "conversion_pct": 100.0, "step_pct": 100.0}
+{"scope": "Todos os produtos", "stage_order": 2, "stage_label": "02 Bronze validada", "chains": 1693, "loss": 467, "conversion_pct": 78.38, "step_pct": 78.38}
+{"scope": "Todos os produtos", "stage_order": 3, "stage_label": "03 Silver validada", "chains": 1326, "loss": 367, "conversion_pct": 61.39, "step_pct": 78.32}
+{"scope": "Todos os produtos", "stage_order": 4, "stage_label": "04 Gold validada", "chains": 999, "loss": 327, "conversion_pct": 46.25, "step_pct": 75.34}
+{"scope": "Todos os produtos", "stage_order": 5, "stage_label": "05 Dashboard disponível", "chains": 785, "loss": 214, "conversion_pct": 36.34, "step_pct": 78.58}
+{"scope": "Todos os produtos", "stage_order": 6, "stage_label": "06 Dentro do SLA", "chains": 658, "loss": 127, "conversion_pct": 30.46, "step_pct": 83.82}
+{"scope": "Acadêmico", "stage_order": 1, "stage_label": "01 Cadeias programadas", "chains": 360, "loss": 0, "conversion_pct": 100.0, "step_pct": 100.0}
+{"scope": "Acadêmico", "stage_order": 2, "stage_label": "02 Bronze validada", "chains": 283, "loss": 77, "conversion_pct": 78.61, "step_pct": 78.61}
+{"scope": "Acadêmico", "stage_order": 3, "stage_label": "03 Silver validada", "chains": 218, "loss": 65, "conversion_pct": 60.56, "step_pct": 77.03}
+{"scope": "Acadêmico", "stage_order": 4, "stage_label": "04 Gold validada", "chains": 171, "loss": 47, "conversion_pct": 47.5, "step_pct": 78.44}
+{"scope": "Acadêmico", "stage_order": 5, "stage_label": "05 Dashboard disponível", "chains": 133, "loss": 38, "conversion_pct": 36.94, "step_pct": 77.78}
+{"scope": "Acadêmico", "stage_order": 6, "stage_label": "06 Dentro do SLA", "chains": 113, "loss": 20, "conversion_pct": 31.39, "step_pct": 84.96}
+{"scope": "Aprendizagem", "stage_order": 1, "stage_label": "01 Cadeias programadas", "chains": 360, "loss": 0, "conversion_pct": 100.0, "step_pct": 100.0}
+{"scope": "Aprendizagem", "stage_order": 2, "stage_label": "02 Bronze validada", "chains": 270, "loss": 90, "conversion_pct": 75.0, "step_pct": 75.0}
+{"scope": "Aprendizagem", "stage_order": 3, "stage_label": "03 Silver validada", "chains": 204, "loss": 66, "conversion_pct": 56.67, "step_pct": 75.56}
+{"scope": "Aprendizagem", "stage_order": 4, "stage_label": "04 Gold validada", "chains": 160, "loss": 44, "conversion_pct": 44.44, "step_pct": 78.43}
+{"scope": "Aprendizagem", "stage_order": 5, "stage_label": "05 Dashboard disponível", "chains": 126, "loss": 34, "conversion_pct": 35.0, "step_pct": 78.75}
+{"scope": "Aprendizagem", "stage_order": 6, "stage_label": "06 Dentro do SLA", "chains": 101, "loss": 25, "conversion_pct": 28.06, "step_pct": 80.16}
+{"scope": "Captação", "stage_order": 1, "stage_label": "01 Cadeias programadas", "chains": 360, "loss": 0, "conversion_pct": 100.0, "step_pct": 100.0}
+{"scope": "Captação", "stage_order": 2, "stage_label": "02 Bronze validada", "chains": 292, "loss": 68, "conversion_pct": 81.11, "step_pct": 81.11}
+{"scope": "Captação", "stage_order": 3, "stage_label": "03 Silver validada", "chains": 224, "loss": 68, "conversion_pct": 62.22, "step_pct": 76.71}
+{"scope": "Captação", "stage_order": 4, "stage_label": "04 Gold validada", "chains": 159, "loss": 65, "conversion_pct": 44.17, "step_pct": 70.98}
+{"scope": "Captação", "stage_order": 5, "stage_label": "05 Dashboard disponível", "chains": 129, "loss": 30, "conversion_pct": 35.83, "step_pct": 81.13}
+{"scope": "Captação", "stage_order": 6, "stage_label": "06 Dentro do SLA", "chains": 114, "loss": 15, "conversion_pct": 31.67, "step_pct": 88.37}
+{"scope": "Financeiro", "stage_order": 1, "stage_label": "01 Cadeias programadas", "chains": 360, "loss": 0, "conversion_pct": 100.0, "step_pct": 100.0}
+{"scope": "Financeiro", "stage_order": 2, "stage_label": "02 Bronze validada", "chains": 276, "loss": 84, "conversion_pct": 76.67, "step_pct": 76.67}
+{"scope": "Financeiro", "stage_order": 3, "stage_label": "03 Silver validada", "chains": 223, "loss": 53, "conversion_pct": 61.94, "step_pct": 80.8}
+{"scope": "Financeiro", "stage_order": 4, "stage_label": "04 Gold validada", "chains": 167, "loss": 56, "conversion_pct": 46.39, "step_pct": 74.89}
+{"scope": "Financeiro", "stage_order": 5, "stage_label": "05 Dashboard disponível", "chains": 122, "loss": 45, "conversion_pct": 33.89, "step_pct": 73.05}
+{"scope": "Financeiro", "stage_order": 6, "stage_label": "06 Dentro do SLA", "chains": 107, "loss": 15, "conversion_pct": 29.72, "step_pct": 87.7}
+{"scope": "Marketing", "stage_order": 1, "stage_label": "01 Cadeias programadas", "chains": 360, "loss": 0, "conversion_pct": 100.0, "step_pct": 100.0}
+{"scope": "Marketing", "stage_order": 2, "stage_label": "02 Bronze validada", "chains": 286, "loss": 74, "conversion_pct": 79.44, "step_pct": 79.44}
+{"scope": "Marketing", "stage_order": 3, "stage_label": "03 Silver validada", "chains": 233, "loss": 53, "conversion_pct": 64.72, "step_pct": 81.47}
+{"scope": "Marketing", "stage_order": 4, "stage_label": "04 Gold validada", "chains": 183, "loss": 50, "conversion_pct": 50.83, "step_pct": 78.54}
+{"scope": "Marketing", "stage_order": 5, "stage_label": "05 Dashboard disponível", "chains": 152, "loss": 31, "conversion_pct": 42.22, "step_pct": 83.06}
+{"scope": "Marketing", "stage_order": 6, "stage_label": "06 Dentro do SLA", "chains": 120, "loss": 32, "conversion_pct": 33.33, "step_pct": 78.95}
+{"scope": "Permanência", "stage_order": 1, "stage_label": "01 Cadeias programadas", "chains": 360, "loss": 0, "conversion_pct": 100.0, "step_pct": 100.0}
+{"scope": "Permanência", "stage_order": 2, "stage_label": "02 Bronze validada", "chains": 286, "loss": 74, "conversion_pct": 79.44, "step_pct": 79.44}
+{"scope": "Permanência", "stage_order": 3, "stage_label": "03 Silver validada", "chains": 224, "loss": 62, "conversion_pct": 62.22, "step_pct": 78.32}
+{"scope": "Permanência", "stage_order": 4, "stage_label": "04 Gold validada", "chains": 159, "loss": 65, "conversion_pct": 44.17, "step_pct": 70.98}
+{"scope": "Permanência", "stage_order": 5, "stage_label": "05 Dashboard disponível", "chains": 123, "loss": 36, "conversion_pct": 34.17, "step_pct": 77.36}
+{"scope": "Permanência", "stage_order": 6, "stage_label": "06 Dentro do SLA", "chains": 103, "loss": 20, "conversion_pct": 28.61, "step_pct": 83.74}

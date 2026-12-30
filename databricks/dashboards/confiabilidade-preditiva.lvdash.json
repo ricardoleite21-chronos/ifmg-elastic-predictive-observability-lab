@@ -1,0 +1,1401 @@
+{
+  "datasets": [
+    {
+      "name": "execucoes",
+      "displayName": "Execuções observadas",
+      "queryLines": [
+        "SELECT SUM(runs) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_daily`"
+      ]
+    },
+    {
+      "name": "sucesso",
+      "displayName": "Sucesso técnico",
+      "queryLines": [
+        "SELECT 1.0*SUM(successes)/SUM(runs) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_daily`"
+      ]
+    },
+    {
+      "name": "sla-cadeia",
+      "displayName": "SLA ponta a ponta",
+      "queryLines": [
+        "SELECT AVG(sla_valid) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_chains`"
+      ]
+    },
+    {
+      "name": "gold-ok",
+      "displayName": "Gold validada",
+      "queryLines": [
+        "SELECT SUM(gold_valid) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_chains`"
+      ]
+    },
+    {
+      "name": "trend",
+      "displayName": "Taxa de sucesso por dia",
+      "queryLines": [
+        "SELECT CAST(date AS DATE) AS dia, success_rate AS taxa FROM `workspace`.`ifmg_reliability_lab`.`gold_daily` ORDER BY date"
+      ]
+    },
+    {
+      "name": "produto",
+      "displayName": "SLA por produto de dados",
+      "queryLines": [
+        "SELECT produto,taxa_sla FROM `workspace`.`ifmg_reliability_lab`.`gold_products` ORDER BY taxa_sla"
+      ]
+    },
+    {
+      "name": "semana",
+      "displayName": "Comparativo semanal",
+      "queryLines": [
+        "SELECT periodo,execucoes,sucessos,falhas,violacoes,taxa_sucesso FROM `workspace`.`ifmg_reliability_lab`.`gold_weekly` ORDER BY periodo"
+      ]
+    },
+    {
+      "name": "scheduled",
+      "displayName": "Cadeias programadas",
+      "queryLines": [
+        "SELECT COUNT(*) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_chains`"
+      ]
+    },
+    {
+      "name": "silver-ok",
+      "displayName": "Silver validada",
+      "queryLines": [
+        "SELECT SUM(silver_valid) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_chains`"
+      ]
+    },
+    {
+      "name": "dash-ok",
+      "displayName": "Dashboard disponível",
+      "queryLines": [
+        "SELECT SUM(dashboard_valid) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_chains`"
+      ]
+    },
+    {
+      "name": "on-time",
+      "displayName": "Dentro do SLA",
+      "queryLines": [
+        "SELECT SUM(sla_valid) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_chains`"
+      ]
+    },
+    {
+      "name": "funnel",
+      "displayName": "Conversão por etapa (funil)",
+      "queryLines": [
+        "SELECT stage_label,chains FROM `workspace`.`ifmg_reliability_lab`.`gold_funnel` WHERE scope='Todos os produtos' ORDER BY stage_order"
+      ]
+    },
+    {
+      "name": "blockers",
+      "displayName": "Primeira etapa bloqueadora",
+      "queryLines": [
+        "SELECT first_blocker AS camada, COUNT(*) AS n FROM `workspace`.`ifmg_reliability_lab`.`gold_chains` WHERE first_blocker <> 'Nenhuma' GROUP BY first_blocker ORDER BY n DESC"
+      ]
+    },
+    {
+      "name": "detail-funnel",
+      "displayName": "Perdas e conversões",
+      "queryLines": [
+        "SELECT stage_label,chains,loss,conversion_pct,step_pct FROM `workspace`.`ifmg_reliability_lab`.`gold_funnel` WHERE scope='Todos os produtos' ORDER BY stage_order"
+      ]
+    },
+    {
+      "name": "forecast_total",
+      "displayName": "Previsões",
+      "queryLines": [
+        "SELECT COUNT(*) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_forecast`"
+      ]
+    },
+    {
+      "name": "forecast_risk",
+      "displayName": "Risco sinalizado",
+      "queryLines": [
+        "SELECT COUNT(*) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_forecast` WHERE risk_band <> 'Abaixo do limiar'"
+      ]
+    },
+    {
+      "name": "alarm_total",
+      "displayName": "Alertas únicos",
+      "queryLines": [
+        "SELECT COUNT(*) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_alarms`"
+      ]
+    },
+    {
+      "name": "itsm_recovered",
+      "displayName": "Recuperações validadas",
+      "queryLines": [
+        "SELECT COUNT(*) AS v FROM `workspace`.`ifmg_reliability_lab`.`gold_tickets` WHERE status='RESOLVED'"
+      ]
+    },
+    {
+      "name": "prioridades",
+      "displayName": "Prioridades de avaliação",
+      "queryLines": [
+        "SELECT pipeline_id,system,risk_band,initial_fail_risk,sla_miss_risk FROM `workspace`.`ifmg_reliability_lab`.`gold_forecast` ORDER BY review_priority DESC LIMIT 20"
+      ]
+    },
+    {
+      "name": "data_quality",
+      "displayName": "Qualidade da telemetria",
+      "queryLines": [
+        "SELECT check_name,`count` AS quantidade,status FROM `workspace`.`ifmg_reliability_lab`.`gold_quality`"
+      ]
+    },
+    {
+      "name": "alert-funnel",
+      "displayName": "Funil de alarmística",
+      "queryLines": [
+        "SELECT stage_label,chains,loss,conversion_pct FROM `workspace`.`ifmg_reliability_lab`.`gold_alert_funnel` ORDER BY stage_order"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "visao-executiva",
+      "displayName": "Visão executiva",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "header-executivo",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Confiabilidade e inteligência operacional\n",
+                "Histórico sintético · IFMG · As taxas se referem à coorte observada."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "execucoes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "execucoes",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Execuções observadas",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Execuções observadas"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "sucesso",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sucesso",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Sucesso técnico",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sucesso técnico"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "sla-cadeia",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sla-cadeia",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "SLA ponta a ponta",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "SLA ponta a ponta"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "gold-ok",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold-ok",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Gold validada",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gold validada"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "trend",
+                  "fields": [
+                    {
+                      "name": "dia",
+                      "expression": "`dia`"
+                    },
+                    {
+                      "name": "taxa",
+                      "expression": "`taxa`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "dia",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Dia"
+                },
+                "y": {
+                  "fieldName": "taxa",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Taxa",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Taxa de sucesso por dia"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 7,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "produto",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "produto",
+                  "fields": [
+                    {
+                      "name": "produto",
+                      "expression": "`produto`"
+                    },
+                    {
+                      "name": "taxa_sla",
+                      "expression": "`taxa_sla`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "produto",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Categoria"
+                },
+                "y": {
+                  "fieldName": "taxa_sla",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Taxa",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "SLA por produto de dados"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 5,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "semana",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "semana",
+                  "fields": [
+                    {
+                      "name": "periodo",
+                      "expression": "`periodo`"
+                    },
+                    {
+                      "name": "execucoes",
+                      "expression": "`execucoes`"
+                    },
+                    {
+                      "name": "sucessos",
+                      "expression": "`sucessos`"
+                    },
+                    {
+                      "name": "falhas",
+                      "expression": "`falhas`"
+                    },
+                    {
+                      "name": "violacoes",
+                      "expression": "`violacoes`"
+                    },
+                    {
+                      "name": "taxa_sucesso",
+                      "expression": "`taxa_sucesso`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "periodo",
+                    "displayName": "Período"
+                  },
+                  {
+                    "fieldName": "execucoes",
+                    "displayName": "Execuções"
+                  },
+                  {
+                    "fieldName": "sucessos",
+                    "displayName": "Sucessos"
+                  },
+                  {
+                    "fieldName": "falhas",
+                    "displayName": "Falhas"
+                  },
+                  {
+                    "fieldName": "violacoes",
+                    "displayName": "SLA violado"
+                  },
+                  {
+                    "fieldName": "taxa_sucesso",
+                    "displayName": "Taxa (fração)"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Comparativo semanal"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "entrega",
+      "displayName": "Entrega ponta a ponta",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "header-entrega",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Entrega ponta a ponta\n",
+                "Cadeia única: não há sucesso a jusante sem validação de predecessores."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "scheduled",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "scheduled",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Cadeias programadas",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cadeias programadas"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "silver-ok",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "silver-ok",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Silver validada",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Silver validada"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "dash-ok",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "dash-ok",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Dashboard disponível",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Dashboard disponível"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "on-time",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "on-time",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Dentro do SLA",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Dentro do SLA"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "funnel",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "funnel",
+                  "fields": [
+                    {
+                      "name": "stage_label",
+                      "expression": "`stage_label`"
+                    },
+                    {
+                      "name": "chains",
+                      "expression": "`chains`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage_label",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Categoria"
+                },
+                "y": {
+                  "fieldName": "chains",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Quantidade"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Conversão por etapa (funil)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 7,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "blockers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "blockers",
+                  "fields": [
+                    {
+                      "name": "camada",
+                      "expression": "`camada`"
+                    },
+                    {
+                      "name": "n",
+                      "expression": "`n`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "camada",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Categoria"
+                },
+                "y": {
+                  "fieldName": "n",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Quantidade"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Primeira etapa bloqueadora"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 5,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "detail-funnel",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "detail-funnel",
+                  "fields": [
+                    {
+                      "name": "stage_label",
+                      "expression": "`stage_label`"
+                    },
+                    {
+                      "name": "chains",
+                      "expression": "`chains`"
+                    },
+                    {
+                      "name": "loss",
+                      "expression": "`loss`"
+                    },
+                    {
+                      "name": "conversion_pct",
+                      "expression": "`conversion_pct`"
+                    },
+                    {
+                      "name": "step_pct",
+                      "expression": "`step_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "stage_label",
+                    "displayName": "Etapa"
+                  },
+                  {
+                    "fieldName": "chains",
+                    "displayName": "Cadeias"
+                  },
+                  {
+                    "fieldName": "loss",
+                    "displayName": "Perda"
+                  },
+                  {
+                    "fieldName": "conversion_pct",
+                    "displayName": "Conversão %"
+                  },
+                  {
+                    "fieldName": "step_pct",
+                    "displayName": "Conversão etapa %"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Perdas e conversões"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "inteligencia",
+      "displayName": "Risco e qualidade",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "header-risco",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Risco, qualidade e correlação\n",
+                "Previsões do cenário; sinais priorizam investigação humana."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "forecast_total",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "forecast_total",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Previsões",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Previsões"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "forecast_risk",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "forecast_risk",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Risco sinalizado",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Risco sinalizado"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "alarm_total",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "alarm_total",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Alertas únicos",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Alertas únicos"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "itsm_recovered",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "itsm_recovered",
+                  "fields": [
+                    {
+                      "name": "v",
+                      "expression": "`v`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "v",
+                  "displayName": "Recuperações validadas",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Recuperações validadas"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "prioridades",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "prioridades",
+                  "fields": [
+                    {
+                      "name": "pipeline_id",
+                      "expression": "`pipeline_id`"
+                    },
+                    {
+                      "name": "system",
+                      "expression": "`system`"
+                    },
+                    {
+                      "name": "risk_band",
+                      "expression": "`risk_band`"
+                    },
+                    {
+                      "name": "initial_fail_risk",
+                      "expression": "`initial_fail_risk`"
+                    },
+                    {
+                      "name": "sla_miss_risk",
+                      "expression": "`sla_miss_risk`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "pipeline_id",
+                    "displayName": "Pipeline"
+                  },
+                  {
+                    "fieldName": "system",
+                    "displayName": "Camada"
+                  },
+                  {
+                    "fieldName": "risk_band",
+                    "displayName": "Risco"
+                  },
+                  {
+                    "fieldName": "initial_fail_risk",
+                    "displayName": "Falha (fração)"
+                  },
+                  {
+                    "fieldName": "sla_miss_risk",
+                    "displayName": "SLA (fração)"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Prioridades de avaliação"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 7,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "data_quality",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "data_quality",
+                  "fields": [
+                    {
+                      "name": "check_name",
+                      "expression": "`check_name`"
+                    },
+                    {
+                      "name": "quantidade",
+                      "expression": "`quantidade`"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "check_name",
+                    "displayName": "Regra"
+                  },
+                  {
+                    "fieldName": "quantidade",
+                    "displayName": "Quantidade"
+                  },
+                  {
+                    "fieldName": "status",
+                    "displayName": "Estado"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Qualidade da telemetria"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 5,
+            "width": 5,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "alert-funnel",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "alert-funnel",
+                  "fields": [
+                    {
+                      "name": "stage_label",
+                      "expression": "`stage_label`"
+                    },
+                    {
+                      "name": "chains",
+                      "expression": "`chains`"
+                    },
+                    {
+                      "name": "loss",
+                      "expression": "`loss`"
+                    },
+                    {
+                      "name": "conversion_pct",
+                      "expression": "`conversion_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "stage_label",
+                    "displayName": "Etapa"
+                  },
+                  {
+                    "fieldName": "chains",
+                    "displayName": "Quantidade"
+                  },
+                  {
+                    "fieldName": "loss",
+                    "displayName": "Perdas"
+                  },
+                  {
+                    "fieldName": "conversion_pct",
+                    "displayName": "Conversão %"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Funil de alarmística"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#EDF3F7",
+        "dark": "#11243A"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#19334B"
+      },
+      "fontColor": {
+        "light": "#19334B",
+        "dark": "#EDF3F7"
+      },
+      "visualizationColors": [
+        "#008F83",
+        "#2477B3",
+        "#D38C21",
+        "#B24B4B",
+        "#5AA441",
+        "#735CB0"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

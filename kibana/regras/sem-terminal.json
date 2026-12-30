@@ -1,0 +1,27 @@
+{
+  "name": "IFMG LAB | Execução sem terminal",
+  "rule_type_id": ".es-query",
+  "consumer": "stackAlerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "tags": [
+    "ifmg-lab",
+    "sintetico"
+  ],
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": "FROM ifmg-reliability-alarms | WHERE state == \"ATIVO\" AND (signal == \"SEM_TERMINAL\") | KEEP alert_id, alert_at, pipeline_id, run_id, system, severity, signal | LIMIT 1000"
+    },
+    "timeField": "alert_at",
+    "timeWindowSize": 48,
+    "timeWindowUnit": "h",
+    "size": 0,
+    "thresholdComparator": ">",
+    "threshold": [
+      0
+    ]
+  },
+  "actions": []
+}
